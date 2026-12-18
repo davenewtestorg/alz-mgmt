@@ -25,7 +25,7 @@ param hubNetworks = [
     addressPrefixes: [
       '10.46.0.0/22'
     ]
-    deployPeering: true
+    deployPeering: false
     dnsServers: []
     peeringSettings: []
     subnets: [
