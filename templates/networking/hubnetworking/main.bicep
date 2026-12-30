@@ -65,17 +65,17 @@ param parEnableTelemetry bool = true
 
 var hubResourceGroupNames = [
   for (hub, i) in hubNetworks: empty(parHubNetworkingResourceGroupNameOverrides)
-    ? '${parHubNetworkingResourceGroupNamePrefix}-${hub.location}'
+    ? '${parHubNetworkingResourceGroupNamePrefix}-${toLower(hub.location)}'
     : parHubNetworkingResourceGroupNameOverrides[i]
 ]
 var dnsResourceGroupNames = [
   for (hub, i) in hubNetworks: empty(parDnsResourceGroupNameOverrides)
-    ? '${parDnsResourceGroupNamePrefix}-${hub.location}'
+    ? '${parDnsResourceGroupNamePrefix}-${toLower(hub.location)}'
     : parDnsResourceGroupNameOverrides[i]
 ]
 var dnsPrivateResolverResourceGroupNames = [
   for (hub, i) in hubNetworks: empty(parDnsPrivateResolverResourceGroupNameOverrides)
-    ? '${parDnsPrivateResolverResourceGroupNamePrefix}-${hub.location}'
+    ? '${parDnsPrivateResolverResourceGroupNamePrefix}-${toLower(hub.location)}'
     : parDnsPrivateResolverResourceGroupNameOverrides[i]
 ]
 var publicIpRecommendedZones = [
