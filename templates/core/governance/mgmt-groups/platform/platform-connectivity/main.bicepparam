@@ -36,6 +36,9 @@ param parPolicyAssignmentParameterOverrides = {
       ddosPlan: {
         value: '/subscriptions/1bf28d2e-044b-45fe-ba32-68f733671545/resourceGroups/rg-alz-conn-${parLocations[0]}/providers/Microsoft.Network/ddosProtectionPlans/ddos-alz-${parLocations[0]}'
       }
+      effect: {
+      value: 'Audit'
+    }
     }
   }
 }
