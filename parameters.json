@@ -6,9 +6,9 @@
   "INTERMEDIATE_ROOT_MANAGEMENT_GROUP_ID": "alz",
   "SUBSCRIPTION_ID_MANAGEMENT": "4eaf9f97-900a-4cbf-87dd-7028b3ae8ca6",
   "NETWORK_TYPE": "hubNetworking",
-  "LOCATION": "<region-1>",
-  "LOCATION_PRIMARY": "<region-1>",
+  "LOCATION": "westus3",
+  "LOCATION_PRIMARY": "westus3",
   "MANAGEMENT_GROUP_ID": "contoso",
-  "LOCATION_SECONDARY": "<region-2>",
+  "LOCATION_SECONDARY": "westus3",
   "SUBSCRIPTION_ID_SECURITY": ""
 }

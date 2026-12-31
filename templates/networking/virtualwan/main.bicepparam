@@ -2,8 +2,7 @@ using './main.bicep'
 
 // General Parameters
 param parLocations = [
-  '<region-1>'
-  '<region-2>'
+  'westus3'
 ]
 param parTags = {}
 param parEnableTelemetry = true
@@ -86,67 +85,6 @@ param vwanHubs = [
       sidecarVirtualNetworkEnabled: true
       addressPrefixes: [
         '10.0.4.0/22'
-      ]
-    }
-  }
-  {
-    hubName: 'vhub-alz-${parLocations[1]}'
-    location: parLocations[1]
-    addressPrefix: '10.1.0.0/22'
-    allowBranchToBranchTraffic: true
-    preferredRoutingGateway: 'ExpressRoute'
-    azureFirewallSettings: {
-      deployAzureFirewall: true
-      name: 'afw-alz-${parLocations[1]}'
-    }
-    expressRouteGatewaySettings: {
-      deployExpressRouteGateway: true
-      name: 'ergw-alz-${parLocations[1]}'
-      minScaleUnits: 1
-      maxScaleUnits: 1
-      allowNonVirtualWanTraffic: false
-    }
-    s2sVpnGatewaySettings: {
-      deployS2sVpnGateway: false
-      name: 's2s-alz-${parLocations[1]}'
-      scaleUnit: 1
-    }
-    p2sVpnGatewaySettings: {
-      deployP2sVpnGateway: false
-      name: 'p2s-alz-${parLocations[1]}'
-      scaleUnit: 1
-      vpnServerConfiguration: {
-        vpnAuthenticationTypes: ['AAD']
-      }
-      vpnClientAddressPool: {
-        addressPrefixes: ['172.16.1.0/24']
-      }
-    }
-    ddosProtectionPlanSettings: {
-      deployDdosProtectionPlan: false
-    }
-    dnsSettings: {
-      deployPrivateDnsZones: true
-      deployDnsPrivateResolver: true
-      privateDnsResolverName: 'dnspr-alz-${parLocations[1]}'
-      privateDnsZones: [
-        'privatelink.{regionName}.azurecontainerapps.io'
-        'privatelink.{regionName}.kusto.windows.net'
-        'privatelink.{regionName}.azmk8s.io'
-        'privatelink.{regionName}.prometheus.monitor.azure.com'
-        'privatelink.{regionCode}.backup.windowsazure.com'
-      ]
-    }
-    bastionSettings: {
-      deployBastion: true
-      name: 'bas-alz-${parLocations[1]}'
-      sku: 'Standard'
-    }
-    sideCarVirtualNetwork: {
-      name: 'vnet-sidecar-alz-${parLocations[1]}'
-      sidecarVirtualNetworkEnabled: true
-      addressPrefixes: [
-        '10.1.4.0/22'
       ]
     }
   }
